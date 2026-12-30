@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniSQL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong class="logo"><span aria-hidden="true">▤</span> MiniSQL</strong>
+    <span class="db-badge">Database: <b id="db-name"></b> (mock)</span>
+    <div class="actions">
+      <button id="run-btn" class="primary" title="Ctrl + Enter">Run query</button>
+      <button id="clear-btn">Clear editor</button>
+      <button id="theme-btn"></button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Database explorer">
+      <h2>Database explorer</h2>
+      <div id="tree"></div>
+    </aside>
+
+    <main>
+      <section class="editor" aria-label="SQL editor">
+        <pre id="gutter" aria-hidden="true">1</pre>
+        <div class="code">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="sql" spellcheck="false" wrap="off" aria-label="SQL query"></textarea>
+        </div>
+      </section>
+
+      <section class="output">
+        <nav role="tablist">
+          <button role="tab" data-tab="results" aria-selected="true">Results</button>
+          <button role="tab" data-tab="messages" aria-selected="false">Messages</button>
+          <button role="tab" data-tab="schema" aria-selected="false">Schema</button>
+        </nav>
+        <div class="panel" id="results"><p>Run a query to see rows here.</p></div>
+        <div class="panel" id="messages" hidden><ul id="log"></ul></div>
+        <div class="panel" id="schema" hidden><p>Select a table to see its schema.</p></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
